@@ -170,27 +170,28 @@ export const TransactionFormModal: React.FC<TransactionFormModalProps> = ({
   return (
     <div
       id="transaction-modal-overlay"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-start sm:items-center justify-center px-4 py-4 sm:py-6 bg-slate-900/60 backdrop-blur-xs overflow-y-auto"
     >
       <div
         id="transaction-modal-card"
-        className="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in zoom-in-95 duration-200"
+        className="bg-white w-full max-w-lg max-h-[calc(100vh-2rem)] rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200"
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+        <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-slate-100 shrink-0">
           <h3 className="font-bold text-slate-900 text-lg flex items-center gap-2">
             <PlusCircle className="w-5 h-5 text-emerald-600" />
             <span>{initialData ? t('tx.edit') : t('tx.add_new')}</span>
           </h3>
           <button
             onClick={onClose}
+            aria-label="Đóng"
             className="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-5">
+        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4 sm:space-y-5">
           {error && (
             <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium">
               {error}
@@ -269,7 +270,7 @@ export const TransactionFormModal: React.FC<TransactionFormModalProps> = ({
             <label className="block text-xs font-semibold text-slate-700 mb-1.5">
               {t('tx.category')} *
             </label>
-            <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-44 overflow-y-auto p-1">
+            <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-64 overflow-y-auto p-1">
               {filteredCategories.map((c) => {
                 const isSelected = category === c.id;
                 return (

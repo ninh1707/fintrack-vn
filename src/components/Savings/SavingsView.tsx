@@ -253,7 +253,7 @@ export const SavingsView: React.FC<SavingsViewProps> = ({
         </div>
         <div className="ft-stat-card">
           <div className="ft-stat-icon bg-blue-50 text-blue-600"><PiggyBank className="w-5 h-5" /></div>
-          <div><p className="ft-stat-label">Đã tiết kiệm</p><strong className="ft-stat-value">{formatCurrency(totalAccumulated, currency)}</strong><p className="ft-stat-caption">{totalPercent}% tổng số tiền mục tiêu</p></div>
+          <div><p className="ft-stat-label">Đã tiết kiệm</p><strong className="ft-stat-value tabular-nums">{formatCurrency(totalAccumulated, currency)}</strong><p className="ft-stat-caption">{totalPercent}% tổng số tiền mục tiêu</p></div>
         </div>
         <div className="ft-stat-card">
           <div className="ft-stat-icon bg-amber-50 text-amber-600"><Clock className="w-5 h-5" /></div>
@@ -312,7 +312,7 @@ export const SavingsView: React.FC<SavingsViewProps> = ({
                     </div>
                     <div className="flex flex-wrap gap-x-6 gap-y-2 mt-4 text-xs text-slate-500">
                       <span className="flex items-center gap-1.5"><Calendar className="w-4 h-4 text-slate-400"/>Hạn hoàn thành: <strong className="text-slate-800">{g.deadline?.split('-').reverse().join('/')}</strong></span>
-                      <span className="flex items-center gap-1.5"><Target className="w-4 h-4 text-slate-400"/>Mục tiêu: <strong className="text-slate-800">{formatCurrency(g.targetAmount, currency)}</strong></span>
+                      <span className="flex items-center gap-1.5"><Target className="w-4 h-4 text-slate-400"/>Mục tiêu: <strong className="text-slate-800 tabular-nums">{formatCurrency(g.targetAmount, currency)}</strong></span>
                     </div>
                     <div className="mt-3 flex flex-wrap items-center gap-4">
                       <button type="button" onClick={() => setHistoryGoal(g)} className="inline-flex gap-1 text-xs text-slate-500 hover:text-emerald-700 items-center"><History size={13}/>Lịch sử ({g.history?.length || 0})</button>
@@ -322,7 +322,7 @@ export const SavingsView: React.FC<SavingsViewProps> = ({
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-end justify-between gap-3 mb-2">
-                    <div><strong className="text-base text-emerald-600 font-extrabold">{formatCurrency(g.currentAmount, currency)}</strong><p className="text-xs text-slate-400">/{formatCurrency(g.targetAmount, currency)}</p></div>
+                    <div><strong className="text-base text-emerald-600 font-extrabold tabular-nums">{formatCurrency(g.currentAmount, currency)}</strong><p className="text-xs text-slate-400 tabular-nums">/{formatCurrency(g.targetAmount, currency)}</p></div>
                     <strong className="text-xs text-emerald-700">{Math.round(percent)}%</strong>
                   </div>
                   <div className="h-2.5 rounded-full bg-slate-100 overflow-hidden"><div className="h-full rounded-full bg-emerald-500 transition-all" style={{width:`${Math.max(0, Math.min(100, percent))}%`}} /></div>

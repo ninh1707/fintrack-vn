@@ -256,19 +256,19 @@ export const TransactionsView: React.FC<TransactionsViewProps> = ({
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-emerald-950 text-white shadow-sm">
         <div>
           <span className="text-[11px] text-emerald-300 font-medium block">Tổng thu (theo bộ lọc)</span>
-          <p className="text-base font-bold text-emerald-400 mt-0.5">
+          <p className="text-base font-bold text-emerald-400 mt-0.5 tabular-nums">
             +{formatCurrency(totalFilteredIncome, currency)}
           </p>
         </div>
         <div>
           <span className="text-[11px] text-rose-300 font-medium block">Tổng chi (theo bộ lọc)</span>
-          <p className="text-base font-bold text-rose-400 mt-0.5">
+          <p className="text-base font-bold text-rose-400 mt-0.5 tabular-nums">
             -{formatCurrency(totalFilteredExpense, currency)}
           </p>
         </div>
         <div>
           <span className="text-[11px] text-slate-300 font-medium block">Chênh lệch ròng</span>
-          <p className="text-base font-bold text-white mt-0.5">
+          <p className="text-base font-bold text-white mt-0.5 tabular-nums">
             {formatCurrency(netFiltered, currency)}
           </p>
         </div>
@@ -351,7 +351,7 @@ export const TransactionsView: React.FC<TransactionsViewProps> = ({
                       </td>
 
                       {/* Amount */}
-                      <td className="py-3 px-3 text-right whitespace-nowrap font-black">
+                      <td className="py-3 px-3 text-right whitespace-nowrap font-black tabular-nums">
                         <span className={isIncome ? 'text-emerald-600' : 'text-slate-900'}>
                           {isIncome ? '+' : '-'}{formatCurrency(tx.amount, currency)}
                         </span>

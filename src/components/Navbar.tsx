@@ -12,7 +12,8 @@ import {
   Clock,
   Sparkles,
   Check,
-  Trash2
+  Trash2,
+  ChevronDown
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -45,15 +46,15 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header
       id="main-navbar"
-      className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 px-4 lg:px-8 py-3 transition-colors"
+      className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 px-2 sm:px-4 lg:px-8 py-2.5 sm:py-3 transition-colors"
     >
-      <div className="flex items-center justify-between gap-4 max-w-7xl mx-auto">
+      <div className="flex items-center justify-between gap-1 sm:gap-4 max-w-7xl mx-auto">
         {/* Left: Mobile Menu & Logo */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1 sm:gap-3 min-w-0 shrink-0">
           <button
             id="mobile-menu-btn"
             onClick={onToggleMobileSidebar}
-            className="p-2 -ml-2 rounded-lg text-slate-600 hover:bg-slate-100 lg:hidden focus:outline-none"
+            className="p-1.5 sm:p-2 -ml-1 sm:-ml-2 rounded-lg text-slate-600 hover:bg-slate-100 lg:hidden focus:outline-none shrink-0"
             aria-label="Toggle Navigation"
           >
             <Menu className="w-5 h-5" />
@@ -62,73 +63,75 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div
             id="app-brand"
             onClick={() => onNavigateTab('dashboard')}
-            className="flex items-center gap-2.5 cursor-pointer select-none"
+            className="flex items-center gap-1.5 sm:gap-2.5 cursor-pointer select-none min-w-0"
           >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white shadow-md shadow-emerald-500/20">
-              <Wallet className="w-5 h-5" />
+            <div className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white shadow-md shadow-emerald-500/20">
+              <Wallet className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
-            <div>
-              <span className="font-bold text-slate-900 text-lg tracking-tight flex items-center gap-1.5">
-                FinTrack <span className="text-emerald-600">VN</span>
+            <div className="min-w-0">
+              <span className="font-bold text-slate-900 text-sm sm:text-lg tracking-tight flex items-center gap-1 whitespace-nowrap">
+                FinTrack <span className="text-emerald-600 hidden min-[370px]:inline">VN</span>
               </span>
-              <p className="text-[11px] text-slate-500 -mt-0.5 hidden sm:block font-medium">
-                Quản lý chi tiêu thông minh
+              <p className="text-[11px] text-slate-500 -mt-0.5 hidden sm:block font-medium whitespace-nowrap">
+                {language === 'vi' ? 'Quản lý chi tiêu thông minh' : 'Smart expense manager'}
               </p>
             </div>
           </div>
         </div>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-1 sm:gap-2.5 shrink-0">
           {/* Quick Add Transaction Button */}
           <button
             id="nav-quick-add-btn"
             onClick={onOpenNewTransaction}
-            className="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 active:scale-98 text-white px-3.5 py-2 rounded-xl text-sm font-semibold shadow-sm shadow-emerald-600/20 transition-all"
+            aria-label={t('nav.add_transaction')}
+            title={t('nav.add_transaction')}
+            className="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 active:scale-98 text-white px-2 sm:px-3.5 py-1.5 sm:py-2 rounded-lg sm:rounded-xl text-sm font-semibold shadow-sm shadow-emerald-600/20 transition-all whitespace-nowrap shrink-0"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-4 h-4 shrink-0" />
             <span className="hidden sm:inline">{t('nav.add_transaction')}</span>
-            <span className="sm:hidden">Thu chi</span>
           </button>
 
           {/* Currency Selector */}
-          <div className="relative">
+          <div className="relative flex items-center shrink-0">
             <select
               id="currency-select"
               value={currency}
               onChange={(e) => onCurrencyChange(e.target.value)}
-              className="appearance-none bg-slate-100 hover:bg-slate-200 border-0 text-slate-700 text-xs font-semibold py-2 pl-2.5 pr-6 rounded-lg cursor-pointer focus:ring-2 focus:ring-emerald-500 outline-none transition-colors"
+              className="appearance-none bg-slate-100 hover:bg-slate-200 border-0 text-slate-700 text-[11px] sm:text-xs font-semibold py-1.5 sm:py-2 pl-1.5 sm:pl-2.5 pr-5 sm:pr-7 rounded-lg cursor-pointer focus:ring-2 focus:ring-emerald-500 outline-none transition-colors whitespace-nowrap"
             >
               <option value="VND">₫ VND</option>
               <option value="USD">$ USD</option>
             </select>
+            <ChevronDown className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-slate-500 pointer-events-none absolute right-1 sm:right-2" />
           </div>
 
           {/* Language Switcher */}
           <button
             id="lang-toggle-btn"
             onClick={() => setLanguage(language === 'vi' ? 'en' : 'vi')}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors"
+            className="flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-2.5 py-1.5 text-[11px] sm:text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0"
             title="Đổi ngôn ngữ / Switch Language"
           >
-            <Globe className="w-3.5 h-3.5 text-slate-500" />
+            <Globe className="w-3.5 h-3.5 text-slate-500 hidden sm:block shrink-0" />
             <span>{language === 'vi' ? 'VI' : 'EN'}</span>
           </button>
 
           {/* Notifications Dropdown Button */}
-          <div className="relative">
+          <div className="relative shrink-0">
             <button
               id="notifications-bell-btn"
               onClick={() => {
                 setShowNotifications(!showNotifications);
                 setShowUserMenu(false);
               }}
-              className="relative p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors"
+              className="relative p-1 sm:p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors"
               aria-label="Thông báo"
             >
-              <Bell className="w-5 h-5" />
+              <Bell className="w-4 h-4 sm:w-5 sm:h-5" />
               {unreadCount > 0 && (
-                <span className="absolute top-1 right-1 w-4 h-4 bg-rose-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center ring-2 ring-white animate-pulse">
+                <span className="absolute -top-0.5 -right-0.5 sm:top-1 sm:right-1 w-3.5 h-3.5 sm:w-4 sm:h-4 bg-rose-500 text-white text-[9px] sm:text-[10px] font-bold rounded-full flex items-center justify-center ring-2 ring-white animate-pulse">
                   {unreadCount > 9 ? '9+' : unreadCount}
                 </span>
               )}
@@ -137,7 +140,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             {showNotifications && (
               <div
                 id="notifications-dropdown-menu"
-                className="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200 py-3 z-50 animate-in fade-in zoom-in-95 duration-150"
+                className="fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-[58px] sm:top-auto sm:mt-2 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200 py-3 z-50 animate-in fade-in zoom-in-95 duration-150"
               >
                 <div className="flex items-center justify-between px-4 pb-2 border-b border-slate-100">
                   <div className="flex items-center gap-1.5">
@@ -222,15 +225,15 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           {/* User Profile & Demo Switcher */}
-          <div className="relative">
+          <div className="relative shrink-0">
             {!isAuthenticated || !user ? (
               <button
                 id="login-btn"
                 onClick={onOpenAuth}
-                className="flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white px-3 py-2 rounded-xl text-xs font-semibold shadow-xs transition-colors"
+                className="flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-semibold shadow-xs transition-colors whitespace-nowrap shrink-0"
               >
-                <UserIcon className="w-3.5 h-3.5" />
-                <span>Đăng nhập</span>
+                <UserIcon className="w-3.5 h-3.5 hidden sm:block shrink-0" />
+                <span>{t('common.login')}</span>
               </button>
             ) : (
               <>
@@ -240,7 +243,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     setShowUserMenu(!showUserMenu);
                     setShowNotifications(false);
                   }}
-                  className="flex items-center gap-2 p-1.5 rounded-xl hover:bg-slate-100 transition-colors"
+                  className="flex items-center gap-2 p-1 sm:p-1.5 rounded-xl hover:bg-slate-100 transition-colors shrink-0"
                 >
                   <div className="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold text-xs">
                     {user?.name ? user.name.charAt(0).toUpperCase() : 'U'}

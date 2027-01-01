@@ -41,7 +41,8 @@ function formatLocalDate(date: Date): string {
 
 function getPeriodRange(period: string = 'month'): { startDate: string; endDate: string } {
   const now = new Date();
-  const endDate = formatLocalDate(now);
+  const endOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+  const endDate = formatLocalDate(endOfMonth);
   let start: Date;
   if (period === 'quarter') {
     start = new Date(now.getFullYear(), now.getMonth() - 2, 1);

@@ -61,7 +61,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <div className="space-y-6">
           {/* Mobile close button */}
           <div className="flex items-center justify-between lg:hidden pb-3 border-b border-slate-100">
-            <span className="font-bold text-slate-800 text-sm">Menu điều hướng</span>
+            <span className="font-bold text-slate-800 text-sm">{t('nav.menu_title')}</span>
             <button
               onClick={onCloseMobile}
               className="p-1 text-slate-500 hover:text-slate-800 rounded-lg hover:bg-slate-100"
@@ -115,9 +115,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <div className="p-3 bg-slate-50 rounded-xl border border-slate-100 flex items-start gap-2.5">
             <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
             <div>
-              <p className="text-xs font-semibold text-slate-800">Bảo mật đa tầng</p>
+              <p className="text-xs font-semibold text-slate-800">{t('sidebar.security_title')}</p>
               <p className="text-[11px] text-slate-500 leading-relaxed mt-0.5">
-                Dữ liệu tài chính được bảo vệ riêng biệt theo tài khoản của bạn.
+                {t('sidebar.security_desc')}
               </p>
             </div>
           </div>

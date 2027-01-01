@@ -144,12 +144,12 @@ export const NotificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
       {toast && (
         <div
           id="toast-notification"
-          className="fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-2xl border border-slate-700 animate-in fade-in slide-in-from-bottom-5 duration-300 max-w-md"
+          className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 z-50 flex items-center gap-3 bg-slate-900 text-white px-4 sm:px-5 py-3.5 rounded-xl shadow-2xl border border-slate-700 animate-in fade-in slide-in-from-bottom-5 duration-300 sm:max-w-md"
         >
           <div className={`w-2.5 h-2.5 rounded-full shrink-0 animate-pulse ${toast.type === 'error' ? 'bg-rose-400' : toast.type === 'info' ? 'bg-sky-400' : 'bg-emerald-400'}`} />
           <div className="flex-1 min-w-0">
             <h4 className="text-sm font-semibold text-white truncate">{toast.title}</h4>
-            <p className="text-xs text-slate-300 truncate">{toast.message}</p>
+            <p className="text-xs text-slate-300 line-clamp-2">{toast.message}</p>
           </div>
           <button
             onClick={() => setToast(null)}

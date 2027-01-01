@@ -19,7 +19,10 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.recurring': 'Chi phí định kỳ',
     'nav.reports': 'Báo cáo tài chính',
     'nav.settings': 'Cài đặt',
-    'nav.add_transaction': '+ Giao dịch mới',
+    'nav.add_transaction': 'Giao dịch mới',
+    'nav.menu_title': 'Menu điều hướng',
+    'sidebar.security_title': 'Bảo mật đa tầng',
+    'sidebar.security_desc': 'Dữ liệu tài chính được bảo vệ riêng biệt theo tài khoản của bạn.',
 
     // Dashboard
     'dash.welcome': 'Xin chào,',
@@ -59,7 +62,7 @@ const translations: Record<Language, Record<string, string>> = {
     // Budgets
     'bgt.title': 'Thiết lập & Kiểm soát Ngân sách',
     'bgt.subtitle': 'Giữ chi tiêu luôn trong tầm kiểm soát để đạt mục tiêu tài chính',
-    'bgt.add_new': '+ Tạo ngân sách mới',
+    'bgt.add_new': 'Tạo ngân sách mới',
     'bgt.spent': 'Đã chi',
     'bgt.limit': 'Hạn mức',
     'bgt.remaining': 'Còn lại',
@@ -72,7 +75,7 @@ const translations: Record<Language, Record<string, string>> = {
     // Savings
     'svg.title': 'Mục tiêu Tiết kiệm',
     'svg.subtitle': 'Theo dõi tiến độ tích lũy cho những dự định quan trọng của bạn',
-    'svg.add_new': '+ Tạo mục tiêu mới',
+    'svg.add_new': 'Tạo mục tiêu mới',
     'svg.target': 'Mục tiêu',
     'svg.accumulated': 'Đã tích lũy',
     'svg.deadline': 'Hạn chót',
@@ -85,7 +88,7 @@ const translations: Record<Language, Record<string, string>> = {
     // Recurring
     'rec.title': 'Hóa đơn & Chi trả định kỳ',
     'rec.subtitle': 'Nhắc nhở hóa đơn tiền điện, nước, tiền nhà, học phí, dịch vụ định kỳ',
-    'rec.add_new': '+ Thêm khoản định kỳ',
+    'rec.add_new': 'Thêm khoản định kỳ',
     'rec.due_date': 'Ngày đến hạn',
     'rec.frequency': 'Chu kỳ',
     'rec.mark_paid': 'Đánh dấu đã thanh toán',
@@ -143,7 +146,10 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.recurring': 'Recurring Bills',
     'nav.reports': 'Financial Reports',
     'nav.settings': 'Settings',
-    'nav.add_transaction': '+ New Transaction',
+    'nav.add_transaction': 'New Transaction',
+    'nav.menu_title': 'Navigation Menu',
+    'sidebar.security_title': 'Multi-layer security',
+    'sidebar.security_desc': 'Your financial data is isolated and protected per account.',
 
     // Dashboard
     'dash.welcome': 'Welcome,',
@@ -183,7 +189,7 @@ const translations: Record<Language, Record<string, string>> = {
     // Budgets
     'bgt.title': 'Budgeting & Spending Control',
     'bgt.subtitle': 'Keep expenses under control to meet your financial goals',
-    'bgt.add_new': '+ Create New Budget',
+    'bgt.add_new': 'Create New Budget',
     'bgt.spent': 'Spent',
     'bgt.limit': 'Budget Limit',
     'bgt.remaining': 'Remaining',
@@ -196,7 +202,7 @@ const translations: Record<Language, Record<string, string>> = {
     // Savings
     'svg.title': 'Savings Goals',
     'svg.subtitle': 'Track your accumulation progress toward major life goals',
-    'svg.add_new': '+ Create Goal',
+    'svg.add_new': 'Create Goal',
     'svg.target': 'Target',
     'svg.accumulated': 'Accumulated',
     'svg.deadline': 'Target Date',
@@ -209,7 +215,7 @@ const translations: Record<Language, Record<string, string>> = {
     // Recurring
     'rec.title': 'Recurring Bills & Subscriptions',
     'rec.subtitle': 'Manage electricity, rent, tuition, internet and subscriptions',
-    'rec.add_new': '+ Add Recurring Bill',
+    'rec.add_new': 'Add Recurring Bill',
     'rec.due_date': 'Due Day',
     'rec.frequency': 'Cycle',
     'rec.mark_paid': 'Mark as Paid',

@@ -582,10 +582,11 @@ export const RecurringView: React.FC<RecurringViewProps> = ({
                     onChange={(e) => setReminderDays(Number(e.target.value))}
                     className="w-full text-xs font-medium text-slate-900 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-emerald-500"
                   >
-                    <option value={1}>1 ngày trước hạn</option>
-                    <option value={3}>3 ngày trước hạn (Khuyên dùng)</option>
-                    <option value={5}>5 ngày trước hạn</option>
-                    <option value={7}>7 ngày trước hạn</option>
+                    <option value={0}>Đúng hạn (0 ngày)</option>
+                    <option value={1}>Trước 1 ngày</option>
+                    <option value={3}>Trước 3 ngày</option>
+                    <option value={5}>Trước 5 ngày</option>
+                    <option value={7}>Trước 7 ngày</option>
                   </select>
                 </div>
               </div>

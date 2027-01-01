@@ -150,7 +150,7 @@ const AppContent: React.FC = () => {
           )}
 
           {currentTab === 'statement-import' && (
-            <StatementImportView onImported={triggerRefresh} />
+            <StatementImportView currency={currency} onImported={triggerRefresh} />
           )}
 
           {currentTab === 'budgets' && (

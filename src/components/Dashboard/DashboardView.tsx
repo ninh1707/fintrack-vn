@@ -10,7 +10,8 @@ import {
   CheckCircle2,
   Calendar,
   Sparkles,
-  Layers
+  Layers,
+  Plus
 } from 'lucide-react';
 import {
   AreaChart,
@@ -131,9 +132,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         <div className="flex items-center gap-2">
           <button
             onClick={onOpenNewTransaction}
-            className="bg-white text-emerald-900 hover:bg-emerald-50 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow transition-all active:scale-95"
+            className="inline-flex items-center gap-1.5 bg-white text-emerald-900 hover:bg-emerald-50 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow transition-all active:scale-95 whitespace-nowrap"
           >
-            {t('nav.add_transaction')}
+            <Plus className="w-4 h-4" />
+            <span>{t('nav.add_transaction')}</span>
           </button>
         </div>
       </div>
@@ -146,7 +148,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
               {t('dash.total_income')}
             </p>
-            <h3 className="text-xl sm:text-2xl font-black text-emerald-600 mt-1">
+            <h3 className="text-xl sm:text-2xl font-black text-emerald-600 mt-1 tabular-nums">
               +{formatCurrency(summary?.totalIncome || 0, currency)}
             </h3>
             <span className="text-[11px] text-slate-400 mt-0.5 block">Tháng này</span>
@@ -162,7 +164,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
               {t('dash.total_expense')}
             </p>
-            <h3 className="text-xl sm:text-2xl font-black text-rose-600 mt-1">
+            <h3 className="text-xl sm:text-2xl font-black text-rose-600 mt-1 tabular-nums">
               -{formatCurrency(summary?.totalExpense || 0, currency)}
             </h3>
             <span className="text-[11px] text-slate-400 mt-0.5 block">
@@ -181,7 +183,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               {t('dash.net_balance')}
             </p>
             <h3
-              className={`text-xl sm:text-2xl font-black mt-1 ${
+              className={`text-xl sm:text-2xl font-black mt-1 tabular-nums ${
                 (summary?.netBalance || 0) >= 0 ? 'text-slate-900' : 'text-rose-600'
               }`}
             >
@@ -381,7 +383,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                       />
                     </div>
 
-                    <div className="flex justify-between text-[11px] text-slate-500 mt-1">
+                    <div className="flex justify-between text-[11px] text-slate-500 mt-1 tabular-nums">
                       <span>Đã chi: {formatCurrency(b.spent || 0, currency)}</span>
                       <span>Hạn mức: {formatCurrency(b.amount, currency)}</span>
                     </div>
@@ -434,7 +436,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     </div>
                   </div>
                   <div className="text-right shrink-0">
-                    <span className="text-xs font-bold text-slate-900 block">
+                    <span className="text-xs font-bold text-slate-900 block tabular-nums">
                       {formatCurrency(r.amount, currency)}
                     </span>
                     <span
@@ -494,7 +496,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     </div>
                     <div className="text-right shrink-0">
                       <span
-                        className={`text-xs font-bold ${
+                        className={`text-xs font-bold tabular-nums ${
                           isIncome ? 'text-emerald-600' : 'text-slate-900'
                         }`}
                       >

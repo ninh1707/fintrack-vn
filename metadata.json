@@ -1,0 +1,6 @@
+{
+  "name": "FinTrack VN",
+  "description": "Website quản lý tài chính cá nhân: theo dõi thu chi, ngân sách, mục tiêu tiết kiệm và nhập, chuẩn hóa, phát hiện giao dịch trùng, gợi ý danh mục từ sao kê ngân hàng Excel/CSV.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
